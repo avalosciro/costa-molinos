@@ -1,0 +1,18 @@
+# Fotos originales: la página usa las copias livianas de img/web/
+# (los originales quedan en OneDrive, no se publican)
+img/*.jpg
+img/*.jpeg
+img/*.avif
+img/*.jfif
+img/*.png
+img/*.webp
+imagenes/
+
+# Archivos del sistema y de editores
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
+~$*
+.vscode/
+.claude/
