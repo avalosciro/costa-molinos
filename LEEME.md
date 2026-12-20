@@ -1,4 +1,4 @@
-# Guía del Lago · Potrero de Garay (prototipo)
+# Costa Molinos · Guía de Potrero de Garay
 
 ## Estética
 

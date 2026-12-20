@@ -24,6 +24,7 @@
    ===================================================================== */
 
 const CONFIG = {
+  nombre: 'Costa Molinos',        // nombre de la guía
   pueblo: 'Potrero de Garay',
   lago: 'Lago Los Molinos',
   centro: [-31.7960, -64.5455],   // centro del mapa al abrir
@@ -31,7 +32,7 @@ const CONFIG = {
   whatsappAdmin: '5493547502050', // número de quien administra la guía: (03547) 15 50-2050
   marcador: 'barco',             // lo que recorre la costa: 'barco' o 'punto'
   paleta: 'auto',                // colores: 'auto' (según la hora) o fija: 'manana', 'atardecer', 'noche'
-  mensajeWhatsapp: '¡Hola! Te encontré en la Guía del Lago de Potrero de Garay.',
+  mensajeWhatsapp: '¡Hola! Te encontré en Costa Molinos, la guía de Potrero de Garay.',
 };
 
 /* Categorías:

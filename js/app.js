@@ -1,5 +1,5 @@
 /* =====================================================================
-   GUÍA DEL LAGO — lógica de la página
+   COSTA MOLINOS — lógica de la página
    Los datos están en js/datos.js (no hace falta tocar este archivo
    para agregar o cambiar negocios).
    ===================================================================== */
@@ -835,7 +835,7 @@
   }
 
   $('#btnSumate').href = urlWhatsapp(CONFIG.whatsappAdmin,
-    `¡Hola! Quiero sumar mi emprendimiento a la Guía del Lago de ${CONFIG.pueblo}.`);
+    `¡Hola! Quiero sumar mi emprendimiento a ${CONFIG.nombre}, la guía de ${CONFIG.pueblo}.`);
 
   $$('[data-partir]').forEach(partirPalabras);
   renderOpciones();
