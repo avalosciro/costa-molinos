@@ -77,3 +77,16 @@ Los **68 negocios son reales**: salen de Google Maps (diciembre 2026), con nombr
 - Los que no tienen horario en Google dicen "Horario a confirmar" y "Consultá el horario".
 - El botón "Sumá tu negocio" escribe al WhatsApp de quien administra la guía (`whatsappAdmin` en `js/datos.js`).
 - Siguen siendo **de ejemplo**: los puntos de los flyers (`PUNTOS_QR`) y los eventos.
+
+## Publicación
+
+La página está publicada en **Cloudflare Pages**, conectada al repositorio de GitHub `avalosciro/costa-molinos` (rama `main`).
+Cada cambio que se sube a GitHub se publica solo en uno o dos minutos:
+
+```
+git add -A
+git commit -m "Qué cambié"
+git push
+```
+
+Los flyers con QR se arman entrando a `/qr.html` en la dirección publicada: la página completa sola la dirección correcta.
