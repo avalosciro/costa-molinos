@@ -16,3 +16,6 @@ desktop.ini
 ~$*
 .vscode/
 .claude/
+
+# Material para la app de Claude (no se publica)
+para-claude-app/
