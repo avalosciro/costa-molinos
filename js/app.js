@@ -263,6 +263,44 @@
     return null;
   }
 
+  /* Fotos de un lugar: lista de { src, txt }. Acepta `fotos` (texto o {src, txt}) o una sola `foto`. */
+  function fotosDe(n) {
+    const lista = (n.fotos || []).map(f => typeof f === 'string' ? { src: f, txt: '' } : f);
+    return lista.length ? lista : (n.foto ? [{ src: n.foto, txt: '' }] : []);
+  }
+
+  function carruselHTML(n) {
+    const fotos = fotosDe(n);
+    if (!fotos.length) return '';
+    return `
+      <div class="parada-fotos${fotos.length === 1 ? ' una' : ''}" aria-label="Fotos de ${esc(n.nombre)}">
+        ${fotos.map((f, k) => `
+          <button class="parada-foto" type="button" data-ver="${esc(f.src)}" data-txt="${esc(f.txt || n.nombre)}" aria-label="Ver foto ${k + 1}${f.txt ? ': ' + esc(f.txt) : ''}">
+            <img src="${esc(f.src)}" alt="${esc(f.txt ? f.txt + ' · ' + n.nombre : 'Foto de ' + n.nombre)}" loading="lazy" decoding="async">
+            ${f.txt ? `<span>${esc(f.txt)}</span>` : ''}
+          </button>`).join('')}
+      </div>`;
+  }
+
+  /* Visor: al tocar una foto del carrusel se ve en grande; tocando de nuevo se cierra */
+  function verFoto(src, txt) {
+    let v = $('#visor');
+    if (!v) {
+      v = document.createElement('div');
+      v.id = 'visor'; v.className = 'visor';
+      v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true');
+      v.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure><button class="visor-cerrar" type="button" aria-label="Cerrar">×</button>';
+      v.addEventListener('click', cerrarFoto);
+      document.body.appendChild(v);
+    }
+    v.querySelector('img').src = src;
+    v.querySelector('img').alt = txt;
+    v.querySelector('figcaption').textContent = txt;
+    v.classList.add('abierto');
+    v.querySelector('.visor-cerrar').focus({ preventScroll: true });
+  }
+  function cerrarFoto() { const v = $('#visor'); if (v) v.classList.remove('abierto'); }
+
   function paradaHTML(n, i) {
     const c = categoria(n.categoria);
     const h = estadoHorario(n);
@@ -271,7 +309,7 @@
       <article class="parada" data-id="${esc(n.id)}" style="--c:${c.color}">
         <p class="parada-num">Parada ${i + 1}${dist}</p>
         <div class="parada-card">
-          ${n.foto ? `<figure class="parada-foto"><img src="${esc(n.foto)}" alt="Foto de ${esc(n.nombre)}" loading="lazy" decoding="async"></figure>` : ''}
+          ${carruselHTML(n)}
           <div class="parada-top">
             <div class="tile tile-grande">${ic(c.icono)}</div>
             <div>
@@ -281,7 +319,6 @@
           </div>
           <p class="parada-desc">${esc(n.descripcion)}</p>
           ${n.aviso ? `<p class="parada-aviso">${esc(n.aviso)}</p>` : ''}
-          ${n.fotos && n.fotos.length ? `<div class="parada-galeria">${n.fotos.map((f, k) => `<img src="${esc(f)}" alt="Foto ${k + 1} de ${esc(n.nombre)}" loading="lazy" decoding="async">`).join('')}</div>` : ''}
           ${n.historia ? `<p class="parada-historia">${esc(n.historia)}</p>` : ''}
           <p class="parada-horario">${ic('reloj')}${esc(n.horarioTexto)}</p>
           ${n.valoracion ? `<p class="parada-horario parada-valoracion">${ic('estrella')}${esc(n.valoracion)}</p>` : ''}
@@ -626,7 +663,7 @@
     const h = estadoHorario(n);
     return `
       <div class="popup" style="--c:${c.color}">
-        ${n.foto ? `<img class="popup-foto" src="${esc(n.foto)}" alt="" loading="lazy">` : ''}
+        ${fotosDe(n).length ? `<img class="popup-foto" src="${esc(fotosDe(n)[0].src)}" alt="" loading="lazy">` : ''}
         <span class="popup-cat">${ic(c.icono)}${esc(c.nombre)}</span>
         <strong>${esc(n.nombre)}</strong>
         <span class="estado ${h.clase}">${h.texto}</span>
@@ -780,6 +817,8 @@
      CLICS Y BOTÓN "ATRÁS"
      ================================================================= */
   document.addEventListener('click', (e) => {
+    const foto = e.target.closest('[data-ver]');
+    if (foto) { verFoto(foto.dataset.ver, foto.dataset.txt); return; }
     const ruta = e.target.closest('[data-ruta]');
     if (ruta) { elegirRuta(ruta.dataset.ruta); return; }
     const map = e.target.closest('[data-mapa]');
@@ -792,7 +831,11 @@
     if (bajar) { e.preventDefault(); $('#opciones').scrollIntoView({ behavior: comoScroll }); }
   });
 
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mapaAbierto) cerrarMapa(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if ($('#visor.abierto')) { cerrarFoto(); return; }
+    if (mapaAbierto) cerrarMapa();
+  });
 
   window.addEventListener('popstate', (e) => {
     const st = e.state || {};

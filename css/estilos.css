@@ -767,15 +767,76 @@ main { max-width: 720px; margin: 0 auto; padding: 0 16px; }
   color: var(--texto-2);
 }
 /* Foto del lugar arriba de la tarjeta, como copia en papel */
-.parada-foto {
-  margin: -6px -6px 14px;
-  padding: 5px;
-  background: var(--papel-foto);
-  border-radius: 3px;
-  box-shadow: 0 1px 3px rgba(40, 30, 10, .18);
-  rotate: -.6deg;
+/* Carrusel de fotos chiquitas (comida, el local, …): se desliza de costado */
+.parada-fotos {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 60%;
+  gap: 10px;
+  margin: -4px -14px 12px;
+  padding: 4px 14px 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 14px;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
 }
+.parada-fotos::-webkit-scrollbar { display: none; }
+.parada-fotos.una { grid-auto-columns: 72%; }
+.parada-foto {
+  position: relative;
+  display: block;
+  padding: 4px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--papel-foto);
+  box-shadow: 0 1px 3px rgba(40, 30, 10, .2);
+  scroll-snap-align: start;
+  cursor: zoom-in;
+  rotate: -.8deg;
+}
+.parada-foto:nth-child(even) { rotate: .8deg; }
 .parada-foto img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; background: var(--tarjeta-2); }
+.parada-foto span {
+  position: absolute;
+  left: 9px; bottom: 9px;
+  padding: 3px 7px;
+  border-radius: 2px;
+  background: rgba(27, 25, 15, .78);
+  color: #F2EBD3;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+/* Visor de una foto en grande */
+.visor {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: rgba(20, 18, 10, .9);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .25s ease, visibility 0s linear .25s;
+}
+.visor.abierto { visibility: visible; opacity: 1; transition: opacity .25s ease; }
+.visor figure { margin: 0; max-width: 720px; width: 100%; }
+.visor img { display: block; width: 100%; max-height: 78vh; object-fit: contain; border: 6px solid var(--papel-foto); border-radius: 3px; }
+.visor figcaption { margin-top: 10px; text-align: center; color: #F2EBD3; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.visor-cerrar {
+  position: absolute;
+  top: calc(12px + env(safe-area-inset-top)); right: 12px;
+  width: 44px; height: 44px;
+  border: 1px solid rgba(242, 235, 211, .4);
+  border-radius: 50%;
+  background: transparent;
+  color: #F2EBD3;
+  font-size: 26px;
+  line-height: 1;
+}
 .parada-aviso {
   margin: 10px 0 0;
   padding: 9px 11px;
@@ -785,18 +846,6 @@ main { max-width: 720px; margin: 0 auto; padding: 0 16px; }
   line-height: 1.45;
   color: var(--texto);
 }
-.parada-galeria {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 78%;
-  gap: 8px;
-  margin: 12px -14px 0;
-  padding: 0 14px 4px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-}
-.parada-galeria img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; border: 4px solid var(--papel-foto); scroll-snap-align: start; }
 .parada-horario { display: flex; align-items: center; gap: 7px; margin: 10px 0 0; font-size: 13px; color: var(--texto-3); }
 .parada-horario + .parada-horario { margin-top: 5px; }
 .parada-web { display: inline-flex; align-items: center; gap: 7px; color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); overflow-wrap: anywhere; }

@@ -19,9 +19,10 @@
    - whatsapp es opcional: si no está, el botón pasa a ser "Llamar" (usa telefono).
    - telefono: con +54 adelante, para el botón "Llamar".
    - web y valoracion son opcionales.
-   - foto: foto del lugar (va arriba de la tarjeta). Las de img/negocios/ salen de
-           Google Maps: si un dueño manda una propia, reemplazá el archivo.
-   - fotos: lista de fotos extra que se ven en tira (se usa en el mirador).
+   - fotos: carrusel de fotos chiquitas arriba de la tarjeta. Cada una con
+           { src: "img/negocios/...jpg", txt: "Comida" } (txt es el cartelito).
+           Salen de Google Maps: si un dueño manda una propia, reemplazá el archivo.
+   - foto: la que se ve en el globito del mapa (y en la tarjeta si no hay fotos).
    - aviso: texto destacado para aclarar algo importante del lugar.
 
    Más adelante esto se puede leer desde una planilla de Google Sheets.
@@ -76,7 +77,13 @@ const NEGOCIOS = [
   {
     id: "helados-varenna",
     nombre: "Helados Varenna",
-    foto: "img/negocios/helados-varenna.jpg",
+    foto: "img/negocios/helados-varenna-1.jpg",
+    fotos: [
+      { src: "img/negocios/helados-varenna-1.jpg", txt: "Helado" },
+      { src: "img/negocios/helados-varenna-2.jpg", txt: "Café" },
+      { src: "img/negocios/helados-varenna-3.jpg", txt: "El local" },
+      { src: "img/negocios/helados-varenna-4.jpg", txt: "Por dentro" },
+    ],
     categoria: "comer",
     descripcion: "Heladería. Ruta 271 y Las Curucuchas.",
     valoracion: "4,6 ★ · 268 opiniones en Google",
@@ -89,7 +96,11 @@ const NEGOCIOS = [
   {
     id: "grido-helado",
     nombre: "Grido Helado",
-    foto: "img/negocios/grido-helado.jpg",
+    foto: "img/negocios/grido-helado-1.jpg",
+    fotos: [
+      { src: "img/negocios/grido-helado-1.jpg", txt: "Helado" },
+      { src: "img/negocios/grido-helado-2.jpg", txt: "Helado" },
+    ],
     categoria: "comer",
     descripcion: "Heladería. Av. Uno esq. Las Monjitas.",
     valoracion: "4,3 ★ · 115 opiniones en Google",
@@ -102,7 +113,12 @@ const NEGOCIOS = [
   {
     id: "rotiseria-la-tere",
     nombre: "Rotisería La Tere",
-    foto: "img/negocios/rotiseria-la-tere.jpg",
+    foto: "img/negocios/rotiseria-la-tere-1.jpg",
+    fotos: [
+      { src: "img/negocios/rotiseria-la-tere-1.jpg", txt: "Empanadas" },
+      { src: "img/negocios/rotiseria-la-tere-2.jpg", txt: "Comida" },
+      { src: "img/negocios/rotiseria-la-tere-3.jpg", txt: "El local" },
+    ],
     categoria: "comer",
     descripcion: "Rotisería, comida casera. Av. Malvinas Argentinas.",
     valoracion: "4,8 ★ · 205 opiniones en Google",
@@ -114,7 +130,13 @@ const NEGOCIOS = [
   {
     id: "terrazas-de-garay",
     nombre: "Terrazas de Garay",
-    foto: "img/negocios/terrazas-de-garay.jpg",
+    foto: "img/negocios/terrazas-de-garay-1.jpg",
+    fotos: [
+      { src: "img/negocios/terrazas-de-garay-1.jpg", txt: "Comida" },
+      { src: "img/negocios/terrazas-de-garay-2.jpg", txt: "Comida" },
+      { src: "img/negocios/terrazas-de-garay-3.jpg", txt: "Por dentro" },
+      { src: "img/negocios/terrazas-de-garay-4.jpg", txt: "La vista" },
+    ],
     categoria: "comer",
     descripcion: "Restaurante. Ruta S271, camino a San Clemente.",
     valoracion: "4,4 ★ · 655 opiniones en Google",
@@ -126,7 +148,12 @@ const NEGOCIOS = [
   {
     id: "el-paraje",
     nombre: "El Paraje",
-    foto: "img/negocios/el-paraje.jpg",
+    foto: "img/negocios/el-paraje-1.jpg",
+    fotos: [
+      { src: "img/negocios/el-paraje-1.jpg", txt: "Comida" },
+      { src: "img/negocios/el-paraje-2.jpg", txt: "El local" },
+      { src: "img/negocios/el-paraje-3.jpg", txt: "Por dentro" },
+    ],
     categoria: "comer",
     descripcion: "Bar, lomitería y pizzería. Ruta S495.",
     valoracion: "4,5 ★ · 364 opiniones en Google",
@@ -138,7 +165,12 @@ const NEGOCIOS = [
   {
     id: "restaurante-el-fogon",
     nombre: "Restaurante El Fogón",
-    foto: "img/negocios/restaurante-el-fogon.jpg",
+    foto: "img/negocios/restaurante-el-fogon-1.jpg",
+    fotos: [
+      { src: "img/negocios/restaurante-el-fogon-1.jpg", txt: "Parrilla" },
+      { src: "img/negocios/restaurante-el-fogon-2.jpg", txt: "Comida" },
+      { src: "img/negocios/restaurante-el-fogon-3.jpg", txt: "Comida" },
+    ],
     categoria: "comer",
     descripcion: "Restaurante familiar. Ruta S271.",
     valoracion: "4,0 ★ · 42 opiniones en Google",
@@ -150,7 +182,12 @@ const NEGOCIOS = [
   {
     id: "la-cueva-del-chuqui",
     nombre: "La Cueva del Chuqui",
-    foto: "img/negocios/la-cueva-del-chuqui.jpg",
+    foto: "img/negocios/la-cueva-del-chuqui-1.jpg",
+    fotos: [
+      { src: "img/negocios/la-cueva-del-chuqui-1.jpg", txt: "Picada" },
+      { src: "img/negocios/la-cueva-del-chuqui-2.jpg", txt: "El local" },
+      { src: "img/negocios/la-cueva-del-chuqui-3.jpg", txt: "Por dentro" },
+    ],
     categoria: "comer",
     descripcion: "Bar. Ruta S495.",
     valoracion: "4,8 ★ · 60 opiniones en Google",
@@ -161,7 +198,13 @@ const NEGOCIOS = [
   {
     id: "el-parador-amarillo",
     nombre: "El Parador Amarillo",
-    foto: "img/negocios/el-parador-amarillo.jpg",
+    foto: "img/negocios/el-parador-amarillo-1.jpg",
+    fotos: [
+      { src: "img/negocios/el-parador-amarillo-1.jpg", txt: "Comida" },
+      { src: "img/negocios/el-parador-amarillo-2.jpg", txt: "Pizza" },
+      { src: "img/negocios/el-parador-amarillo-3.jpg", txt: "El local" },
+      { src: "img/negocios/el-parador-amarillo-4.jpg", txt: "Por dentro" },
+    ],
     categoria: "comer",
     descripcion: "Restaurante. Av. Malvinas Argentinas.",
     valoracion: "4,0 ★ · 21 opiniones en Google",
@@ -174,7 +217,12 @@ const NEGOCIOS = [
   {
     id: "delicias-de-potrero",
     nombre: "Delicias de Potrero",
-    foto: "img/negocios/delicias-de-potrero.jpg",
+    foto: "img/negocios/delicias-de-potrero-1.jpg",
+    fotos: [
+      { src: "img/negocios/delicias-de-potrero-1.jpg", txt: "Pastas" },
+      { src: "img/negocios/delicias-de-potrero-2.jpg", txt: "Pizza" },
+      { src: "img/negocios/delicias-de-potrero-3.jpg", txt: "El local" },
+    ],
     categoria: "comer",
     descripcion: "Rotisería y comidas para llevar. Ruta S495, frente a la ferretería.",
     valoracion: "4,7 ★ · 23 opiniones en Google",
@@ -186,7 +234,12 @@ const NEGOCIOS = [
   {
     id: "lo-de-chabra",
     nombre: "Lo de Chabra",
-    foto: "img/negocios/lo-de-chabra.jpg",
+    foto: "img/negocios/lo-de-chabra-1.jpg",
+    fotos: [
+      { src: "img/negocios/lo-de-chabra-1.jpg", txt: "Comida" },
+      { src: "img/negocios/lo-de-chabra-2.jpg", txt: "Comida" },
+      { src: "img/negocios/lo-de-chabra-3.jpg", txt: "El local" },
+    ],
     categoria: "comer",
     descripcion: "Comida rápida.",
     valoracion: "4,9 ★ · 34 opiniones en Google",
@@ -198,7 +251,13 @@ const NEGOCIOS = [
   {
     id: "bodegon-del-lago-pizzeria-juan-2",
     nombre: "Bodegón del Lago (Pizzería Juan 2)",
-    foto: "img/negocios/bodegon-del-lago-pizzeria-juan-2.jpg",
+    foto: "img/negocios/bodegon-del-lago-pizzeria-juan-2-1.jpg",
+    fotos: [
+      { src: "img/negocios/bodegon-del-lago-pizzeria-juan-2-1.jpg", txt: "Pizza" },
+      { src: "img/negocios/bodegon-del-lago-pizzeria-juan-2-2.jpg", txt: "Comida" },
+      { src: "img/negocios/bodegon-del-lago-pizzeria-juan-2-3.jpg", txt: "El local" },
+      { src: "img/negocios/bodegon-del-lago-pizzeria-juan-2-4.jpg", txt: "Por dentro" },
+    ],
     categoria: "comer",
     descripcion: "Pizzería y bodegón.",
     valoracion: "4,9 ★ · 14 opiniones en Google",
@@ -211,7 +270,13 @@ const NEGOCIOS = [
   {
     id: "restaurante-potrerillo",
     nombre: "Restaurante Potrerillo",
-    foto: "img/negocios/restaurante-potrerillo.jpg",
+    foto: "img/negocios/restaurante-potrerillo-1.jpg",
+    fotos: [
+      { src: "img/negocios/restaurante-potrerillo-1.jpg", txt: "Comida" },
+      { src: "img/negocios/restaurante-potrerillo-2.jpg", txt: "Comida" },
+      { src: "img/negocios/restaurante-potrerillo-3.jpg", txt: "Por dentro" },
+      { src: "img/negocios/restaurante-potrerillo-4.jpg", txt: "El lugar" },
+    ],
     categoria: "comer",
     descripcion: "Restaurante de montaña. Ruta S271 km 8,5, camino a San Clemente.",
     valoracion: "4,6 ★ · 778 opiniones en Google",
@@ -224,7 +289,12 @@ const NEGOCIOS = [
   {
     id: "miga-magica",
     nombre: "Miga Mágica",
-    foto: "img/negocios/miga-magica.jpg",
+    foto: "img/negocios/miga-magica-1.jpg",
+    fotos: [
+      { src: "img/negocios/miga-magica-1.jpg", txt: "Sándwiches de miga" },
+      { src: "img/negocios/miga-magica-2.jpg", txt: "Sándwiches de miga" },
+      { src: "img/negocios/miga-magica-3.jpg", txt: "Para llevar" },
+    ],
     categoria: "comer",
     descripcion: "Restaurante familiar. Los Chañares.",
     whatsapp: "5493516620484",
@@ -236,7 +306,12 @@ const NEGOCIOS = [
   {
     id: "finca-granero",
     nombre: "Finca Granero",
-    foto: "img/negocios/finca-granero.jpg",
+    foto: "img/negocios/finca-granero-1.jpg",
+    fotos: [
+      { src: "img/negocios/finca-granero-1.jpg", txt: "El lugar" },
+      { src: "img/negocios/finca-granero-2.jpg", txt: "Por dentro" },
+      { src: "img/negocios/finca-granero-3.jpg", txt: "La pileta" },
+    ],
     categoria: "comer",
     descripcion: "Restaurante de campo. Ruta S271 km 54.",
     valoracion: "4,9 ★ · 276 opiniones en Google",
@@ -249,7 +324,13 @@ const NEGOCIOS = [
   {
     id: "otto-sanguchito",
     nombre: "Otto Sanguchito",
-    foto: "img/negocios/otto-sanguchito.jpg",
+    foto: "img/negocios/otto-sanguchito-1.jpg",
+    fotos: [
+      { src: "img/negocios/otto-sanguchito-1.jpg", txt: "Sándwiches" },
+      { src: "img/negocios/otto-sanguchito-2.jpg", txt: "Sándwiches de miga" },
+      { src: "img/negocios/otto-sanguchito-3.jpg", txt: "Tostados" },
+      { src: "img/negocios/otto-sanguchito-4.jpg", txt: "Café" },
+    ],
     categoria: "comer",
     descripcion: "Sándwiches de miga. Calle 24.",
     valoracion: "5,0 ★ · 67 opiniones en Google",
@@ -273,7 +354,13 @@ const NEGOCIOS = [
   {
     id: "la-pintada-resto-bar",
     nombre: "La Pintada Resto Bar",
-    foto: "img/negocios/la-pintada-resto-bar.jpg",
+    foto: "img/negocios/la-pintada-resto-bar-1.jpg",
+    fotos: [
+      { src: "img/negocios/la-pintada-resto-bar-1.jpg", txt: "Comida" },
+      { src: "img/negocios/la-pintada-resto-bar-2.jpg", txt: "Hamburguesa" },
+      { src: "img/negocios/la-pintada-resto-bar-3.jpg", txt: "La barra" },
+      { src: "img/negocios/la-pintada-resto-bar-4.jpg", txt: "De noche" },
+    ],
     categoria: "comer",
     descripcion: "Resto bar.",
     valoracion: "4,9 ★ · 89 opiniones en Google",
@@ -287,7 +374,13 @@ const NEGOCIOS = [
   {
     id: "lago-manso",
     nombre: "Lago Manso",
-    foto: "img/negocios/lago-manso.jpg",
+    foto: "img/negocios/lago-manso-1.jpg",
+    fotos: [
+      { src: "img/negocios/lago-manso-1.jpg", txt: "La casa" },
+      { src: "img/negocios/lago-manso-2.jpg", txt: "Habitación" },
+      { src: "img/negocios/lago-manso-3.jpg", txt: "La pileta" },
+      { src: "img/negocios/lago-manso-4.jpg", txt: "Por dentro" },
+    ],
     categoria: "dormir",
     descripcion: "Hotel con restaurante. Av. Malvinas Argentinas.",
     valoracion: "4,8 ★ · 110 opiniones en Google",
@@ -300,7 +393,13 @@ const NEGOCIOS = [
   {
     id: "altos-del-potrero",
     nombre: "Altos del Potrero",
-    foto: "img/negocios/altos-del-potrero.jpg",
+    foto: "img/negocios/altos-del-potrero-1.jpg",
+    fotos: [
+      { src: "img/negocios/altos-del-potrero-1.jpg", txt: "La casa" },
+      { src: "img/negocios/altos-del-potrero-2.jpg", txt: "La pileta" },
+      { src: "img/negocios/altos-del-potrero-3.jpg", txt: "Habitación" },
+      { src: "img/negocios/altos-del-potrero-4.jpg", txt: "La vista" },
+    ],
     categoria: "dormir",
     descripcion: "Cabañas de tronco. Av. Costanera.",
     valoracion: "4,4 ★ · 379 opiniones en Google",
@@ -312,7 +411,13 @@ const NEGOCIOS = [
   {
     id: "cerro-molinos",
     nombre: "Cerro Molinos",
-    foto: "img/negocios/cerro-molinos.jpg",
+    foto: "img/negocios/cerro-molinos-1.jpg",
+    fotos: [
+      { src: "img/negocios/cerro-molinos-1.jpg", txt: "La vista" },
+      { src: "img/negocios/cerro-molinos-2.jpg", txt: "Habitación" },
+      { src: "img/negocios/cerro-molinos-3.jpg", txt: "La pileta" },
+      { src: "img/negocios/cerro-molinos-4.jpg", txt: "El lugar" },
+    ],
     categoria: "dormir",
     descripcion: "Cabañas. Calle 24.",
     valoracion: "4,7 ★ · 138 opiniones en Google",
@@ -325,7 +430,12 @@ const NEGOCIOS = [
   {
     id: "cabanas-ameno",
     nombre: "Cabañas Ameno",
-    foto: "img/negocios/cabanas-ameno.jpg",
+    foto: "img/negocios/cabanas-ameno-1.jpg",
+    fotos: [
+      { src: "img/negocios/cabanas-ameno-1.jpg", txt: "Las cabañas" },
+      { src: "img/negocios/cabanas-ameno-2.jpg", txt: "Habitación" },
+      { src: "img/negocios/cabanas-ameno-3.jpg", txt: "Por dentro" },
+    ],
     categoria: "dormir",
     descripcion: "Cabañas. Av. Malvinas Argentinas.",
     valoracion: "4,8 ★ · 230 opiniones en Google",
@@ -337,7 +447,13 @@ const NEGOCIOS = [
   {
     id: "complejo-de-cabanas-el-lito",
     nombre: "Complejo de Cabañas El Lito",
-    foto: "img/negocios/complejo-de-cabanas-el-lito.jpg",
+    foto: "img/negocios/complejo-de-cabanas-el-lito-1.jpg",
+    fotos: [
+      { src: "img/negocios/complejo-de-cabanas-el-lito-1.jpg", txt: "La cabaña" },
+      { src: "img/negocios/complejo-de-cabanas-el-lito-2.jpg", txt: "Por dentro" },
+      { src: "img/negocios/complejo-de-cabanas-el-lito-3.jpg", txt: "La pileta" },
+      { src: "img/negocios/complejo-de-cabanas-el-lito-4.jpg", txt: "El lago" },
+    ],
     categoria: "dormir",
     descripcion: "Cabañas. Calle Pública 83, Lote 12 bis.",
     valoracion: "4,3 ★ · 260 opiniones en Google",
@@ -348,7 +464,13 @@ const NEGOCIOS = [
   {
     id: "cabanas-aires-de-montana",
     nombre: "Cabañas Aires de Montaña",
-    foto: "img/negocios/cabanas-aires-de-montana.jpg",
+    foto: "img/negocios/cabanas-aires-de-montana-1.jpg",
+    fotos: [
+      { src: "img/negocios/cabanas-aires-de-montana-1.jpg", txt: "El complejo" },
+      { src: "img/negocios/cabanas-aires-de-montana-2.jpg", txt: "Las cabañas" },
+      { src: "img/negocios/cabanas-aires-de-montana-3.jpg", txt: "La pileta" },
+      { src: "img/negocios/cabanas-aires-de-montana-4.jpg", txt: "El lago" },
+    ],
     categoria: "dormir",
     descripcion: "Cabañas. Residencia 1, Mz 92 Lote 8.",
     valoracion: "4,9 ★ · 48 opiniones en Google",
@@ -360,7 +482,13 @@ const NEGOCIOS = [
   {
     id: "complejo-costa-natura",
     nombre: "Complejo Costa Natura",
-    foto: "img/negocios/complejo-costa-natura.jpg",
+    foto: "img/negocios/complejo-costa-natura-1.jpg",
+    fotos: [
+      { src: "img/negocios/complejo-costa-natura-1.jpg", txt: "La pileta" },
+      { src: "img/negocios/complejo-costa-natura-2.jpg", txt: "El quincho" },
+      { src: "img/negocios/complejo-costa-natura-3.jpg", txt: "Las cabañas" },
+      { src: "img/negocios/complejo-costa-natura-4.jpg", txt: "El parque" },
+    ],
     categoria: "dormir",
     descripcion: "Cabañas. Residencias Original 1, Mz 48 Lote 10.",
     valoracion: "4,4 ★ · 114 opiniones en Google",
@@ -373,7 +501,13 @@ const NEGOCIOS = [
   {
     id: "complejo-de-lago",
     nombre: "Complejo de Lago",
-    foto: "img/negocios/complejo-de-lago.jpg",
+    foto: "img/negocios/complejo-de-lago-1.jpg",
+    fotos: [
+      { src: "img/negocios/complejo-de-lago-1.jpg", txt: "La cabaña" },
+      { src: "img/negocios/complejo-de-lago-2.jpg", txt: "Por dentro" },
+      { src: "img/negocios/complejo-de-lago-3.jpg", txt: "La pileta" },
+      { src: "img/negocios/complejo-de-lago-4.jpg", txt: "La vista" },
+    ],
     categoria: "dormir",
     descripcion: "Cabañas de madera. Av. Malvinas Argentinas 480.",
     valoracion: "4,7 ★ · 44 opiniones en Google",
@@ -386,7 +520,12 @@ const NEGOCIOS = [
   {
     id: "granada-camping-cabanas",
     nombre: "Granada Camping & Cabañas",
-    foto: "img/negocios/granada-camping-cabanas.jpg",
+    foto: "img/negocios/granada-camping-cabanas-1.jpg",
+    fotos: [
+      { src: "img/negocios/granada-camping-cabanas-1.jpg", txt: "El camping" },
+      { src: "img/negocios/granada-camping-cabanas-2.jpg", txt: "Las cabañas" },
+      { src: "img/negocios/granada-camping-cabanas-3.jpg", txt: "El lago" },
+    ],
     categoria: "dormir",
     descripcion: "Camping y cabañas. Calle 47.",
     valoracion: "4,3 ★ · 74 opiniones en Google",
@@ -397,7 +536,13 @@ const NEGOCIOS = [
   {
     id: "solar-del-lago",
     nombre: "Solar del Lago",
-    foto: "img/negocios/solar-del-lago.jpg",
+    foto: "img/negocios/solar-del-lago-1.jpg",
+    fotos: [
+      { src: "img/negocios/solar-del-lago-1.jpg", txt: "Las cabañas" },
+      { src: "img/negocios/solar-del-lago-2.jpg", txt: "La pileta" },
+      { src: "img/negocios/solar-del-lago-3.jpg", txt: "Por dentro" },
+      { src: "img/negocios/solar-del-lago-4.jpg", txt: "La vista" },
+    ],
     categoria: "dormir",
     descripcion: "Hostería y cabañas. Av. Costanera.",
     valoracion: "4,3 ★ · 343 opiniones en Google",
@@ -410,7 +555,13 @@ const NEGOCIOS = [
   {
     id: "la-cabana-del-nono",
     nombre: "La Cabaña del Nono",
-    foto: "img/negocios/la-cabana-del-nono.jpg",
+    foto: "img/negocios/la-cabana-del-nono-1.jpg",
+    fotos: [
+      { src: "img/negocios/la-cabana-del-nono-1.jpg", txt: "La cabaña" },
+      { src: "img/negocios/la-cabana-del-nono-2.jpg", txt: "La pileta" },
+      { src: "img/negocios/la-cabana-del-nono-3.jpg", txt: "Por dentro" },
+      { src: "img/negocios/la-cabana-del-nono-4.jpg", txt: "La vista" },
+    ],
     categoria: "dormir",
     descripcion: "Cabaña. Calle 36.",
     valoracion: "4,7 ★ · 83 opiniones en Google",
@@ -421,7 +572,13 @@ const NEGOCIOS = [
   {
     id: "cabanas-san-jose",
     nombre: "Cabañas San José",
-    foto: "img/negocios/cabanas-san-jose.jpg",
+    foto: "img/negocios/cabanas-san-jose-1.jpg",
+    fotos: [
+      { src: "img/negocios/cabanas-san-jose-1.jpg", txt: "Las cabañas" },
+      { src: "img/negocios/cabanas-san-jose-2.jpg", txt: "Habitación" },
+      { src: "img/negocios/cabanas-san-jose-3.jpg", txt: "La vista" },
+      { src: "img/negocios/cabanas-san-jose-4.jpg", txt: "La pileta" },
+    ],
     categoria: "dormir",
     descripcion: "Cabañas. Av. Malvinas Argentinas.",
     valoracion: "4,8 ★ · 203 opiniones en Google",
@@ -433,7 +590,12 @@ const NEGOCIOS = [
   {
     id: "cabanas-viva-potrero",
     nombre: "Cabañas Viva Potrero",
-    foto: "img/negocios/cabanas-viva-potrero.jpg",
+    foto: "img/negocios/cabanas-viva-potrero-1.jpg",
+    fotos: [
+      { src: "img/negocios/cabanas-viva-potrero-1.jpg", txt: "Las cabañas" },
+      { src: "img/negocios/cabanas-viva-potrero-2.jpg", txt: "La pileta" },
+      { src: "img/negocios/cabanas-viva-potrero-3.jpg", txt: "La vista" },
+    ],
     categoria: "dormir",
     descripcion: "Cabañas. Costa del Dique Los Molinos.",
     valoracion: "3,8 ★ · 83 opiniones en Google",
@@ -446,7 +608,13 @@ const NEGOCIOS = [
   {
     id: "cabanas-maria-del-lago",
     nombre: "Cabañas María del Lago",
-    foto: "img/negocios/cabanas-maria-del-lago.jpg",
+    foto: "img/negocios/cabanas-maria-del-lago-1.jpg",
+    fotos: [
+      { src: "img/negocios/cabanas-maria-del-lago-1.jpg", txt: "El lugar" },
+      { src: "img/negocios/cabanas-maria-del-lago-2.jpg", txt: "Habitación" },
+      { src: "img/negocios/cabanas-maria-del-lago-3.jpg", txt: "La pileta" },
+      { src: "img/negocios/cabanas-maria-del-lago-4.jpg", txt: "La vista" },
+    ],
     categoria: "dormir",
     descripcion: "Cabañas. Av. Malvinas Argentinas.",
     valoracion: "4,7 ★ · 174 opiniones en Google",
@@ -459,7 +627,13 @@ const NEGOCIOS = [
   {
     id: "cepas-casas-del-lago",
     nombre: "Cepas Casas del Lago",
-    foto: "img/negocios/cepas-casas-del-lago.jpg",
+    foto: "img/negocios/cepas-casas-del-lago-1.jpg",
+    fotos: [
+      { src: "img/negocios/cepas-casas-del-lago-1.jpg", txt: "El complejo" },
+      { src: "img/negocios/cepas-casas-del-lago-2.jpg", txt: "Habitación" },
+      { src: "img/negocios/cepas-casas-del-lago-3.jpg", txt: "La pileta" },
+      { src: "img/negocios/cepas-casas-del-lago-4.jpg", txt: "El parque" },
+    ],
     categoria: "dormir",
     descripcion: "Bed & breakfast. Av. Central y 17 de Octubre.",
     valoracion: "5,0 ★ · 235 opiniones en Google",
@@ -471,7 +645,12 @@ const NEGOCIOS = [
   {
     id: "la-curva-cabanas",
     nombre: "La Curva Cabañas",
-    foto: "img/negocios/la-curva-cabanas.jpg",
+    foto: "img/negocios/la-curva-cabanas-1.jpg",
+    fotos: [
+      { src: "img/negocios/la-curva-cabanas-1.jpg", txt: "La cabaña" },
+      { src: "img/negocios/la-curva-cabanas-2.jpg", txt: "La pileta" },
+      { src: "img/negocios/la-curva-cabanas-3.jpg", txt: "La galería" },
+    ],
     categoria: "dormir",
     descripcion: "Cabañas.",
     valoracion: "5,0 ★ · 3 opiniones en Google",
@@ -482,7 +661,13 @@ const NEGOCIOS = [
   {
     id: "del-sol-a-la-montana",
     nombre: "Del Sol a la Montaña",
-    foto: "img/negocios/del-sol-a-la-montana.jpg",
+    foto: "img/negocios/del-sol-a-la-montana-1.jpg",
+    fotos: [
+      { src: "img/negocios/del-sol-a-la-montana-1.jpg", txt: "La galería" },
+      { src: "img/negocios/del-sol-a-la-montana-2.jpg", txt: "Habitación" },
+      { src: "img/negocios/del-sol-a-la-montana-3.jpg", txt: "La pileta" },
+      { src: "img/negocios/del-sol-a-la-montana-4.jpg", txt: "La vista" },
+    ],
     categoria: "dormir",
     descripcion: "Ecolodge. Los Cerezos y Los Nogales.",
     valoracion: "4,7 ★ · 228 opiniones en Google",
@@ -494,7 +679,13 @@ const NEGOCIOS = [
   {
     id: "costa-potrero",
     nombre: "Costa Potrero",
-    foto: "img/negocios/costa-potrero.jpg",
+    foto: "img/negocios/costa-potrero-1.jpg",
+    fotos: [
+      { src: "img/negocios/costa-potrero-1.jpg", txt: "La cabaña" },
+      { src: "img/negocios/costa-potrero-2.jpg", txt: "La pileta" },
+      { src: "img/negocios/costa-potrero-3.jpg", txt: "Por dentro" },
+      { src: "img/negocios/costa-potrero-4.jpg", txt: "Habitación" },
+    ],
     categoria: "dormir",
     descripcion: "Casas de campo. Av. Malvinas Argentinas s/n.",
     valoracion: "4,8 ★ · 89 opiniones en Google",
@@ -507,7 +698,13 @@ const NEGOCIOS = [
   {
     id: "cabana-en-potrero-de-garay",
     nombre: "Cabaña en Potrero de Garay",
-    foto: "img/negocios/cabana-en-potrero-de-garay.jpg",
+    foto: "img/negocios/cabana-en-potrero-de-garay-1.jpg",
+    fotos: [
+      { src: "img/negocios/cabana-en-potrero-de-garay-1.jpg", txt: "La cabaña" },
+      { src: "img/negocios/cabana-en-potrero-de-garay-2.jpg", txt: "La galería" },
+      { src: "img/negocios/cabana-en-potrero-de-garay-3.jpg", txt: "Por dentro" },
+      { src: "img/negocios/cabana-en-potrero-de-garay-4.jpg", txt: "La vista" },
+    ],
     categoria: "dormir",
     descripcion: "Alquiler de cabaña. Los Cóndores, Mz 2 Lote 19.",
     valoracion: "5,0 ★ · 6 opiniones en Google",
@@ -531,7 +728,12 @@ const NEGOCIOS = [
   {
     id: "club-nautico-potrero-de-garay",
     nombre: "Club Náutico Potrero de Garay",
-    foto: "img/negocios/club-nautico-potrero-de-garay.jpg",
+    foto: "img/negocios/club-nautico-potrero-de-garay-1.jpg",
+    fotos: [
+      { src: "img/negocios/club-nautico-potrero-de-garay-1.jpg", txt: "Kayaks" },
+      { src: "img/negocios/club-nautico-potrero-de-garay-2.jpg", txt: "En el agua" },
+      { src: "img/negocios/club-nautico-potrero-de-garay-3.jpg", txt: "La costa" },
+    ],
     categoria: "actividades",
     descripcion: "Club náutico. Costa del lago.",
     valoracion: "4,9 ★ · 10 opiniones en Google",
@@ -545,6 +747,12 @@ const NEGOCIOS = [
   {
     id: "travel-kiteboarding-escuela",
     nombre: "Travel Kiteboarding Escuela",
+    foto: "img/negocios/travel-kiteboarding-escuela-1.jpg",
+    fotos: [
+      { src: "img/negocios/travel-kiteboarding-escuela-1.jpg", txt: "Kitesurf" },
+      { src: "img/negocios/travel-kiteboarding-escuela-2.jpg", txt: "Clases" },
+      { src: "img/negocios/travel-kiteboarding-escuela-3.jpg", txt: "La costa" },
+    ],
     categoria: "actividades",
     descripcion: "Escuela de kitesurf. Costa del lago.",
     valoracion: "4,0 ★ · 3 opiniones en Google",
@@ -556,7 +764,13 @@ const NEGOCIOS = [
   {
     id: "cordoba-lifestyle-club",
     nombre: "Córdoba Lifestyle Club",
-    foto: "img/negocios/cordoba-lifestyle-club.jpg",
+    foto: "img/negocios/cordoba-lifestyle-club-1.jpg",
+    fotos: [
+      { src: "img/negocios/cordoba-lifestyle-club-1.jpg", txt: "Stand up paddle" },
+      { src: "img/negocios/cordoba-lifestyle-club-2.jpg", txt: "La pileta" },
+      { src: "img/negocios/cordoba-lifestyle-club-3.jpg", txt: "Atardecer" },
+      { src: "img/negocios/cordoba-lifestyle-club-4.jpg", txt: "Velero" },
+    ],
     categoria: "actividades",
     descripcion: "Club náutico. Bahía Pucho.",
     valoracion: "4,5 ★ · 87 opiniones en Google",
@@ -569,7 +783,13 @@ const NEGOCIOS = [
   {
     id: "bahia-pucho-club-nautico",
     nombre: "Bahía Pucho Club Náutico",
-    foto: "img/negocios/bahia-pucho-club-nautico.jpg",
+    foto: "img/negocios/bahia-pucho-club-nautico-1.jpg",
+    fotos: [
+      { src: "img/negocios/bahia-pucho-club-nautico-1.jpg", txt: "La pileta" },
+      { src: "img/negocios/bahia-pucho-club-nautico-2.jpg", txt: "Lanchas" },
+      { src: "img/negocios/bahia-pucho-club-nautico-3.jpg", txt: "La bahía" },
+      { src: "img/negocios/bahia-pucho-club-nautico-4.jpg", txt: "Atardecer" },
+    ],
     categoria: "actividades",
     descripcion: "Club náutico. Bahía Pucho.",
     valoracion: "3,8 ★ · 27 opiniones en Google",
@@ -582,7 +802,13 @@ const NEGOCIOS = [
   {
     id: "el-zoilo-paseos-y-cabalgatas",
     nombre: "El Zoilo, paseos y cabalgatas",
-    foto: "img/negocios/el-zoilo-paseos-y-cabalgatas.jpg",
+    foto: "img/negocios/el-zoilo-paseos-y-cabalgatas-1.jpg",
+    fotos: [
+      { src: "img/negocios/el-zoilo-paseos-y-cabalgatas-1.jpg", txt: "Cabalgata" },
+      { src: "img/negocios/el-zoilo-paseos-y-cabalgatas-2.jpg", txt: "Los caballos" },
+      { src: "img/negocios/el-zoilo-paseos-y-cabalgatas-3.jpg", txt: "Por el monte" },
+      { src: "img/negocios/el-zoilo-paseos-y-cabalgatas-4.jpg", txt: "La costa" },
+    ],
     categoria: "actividades",
     descripcion: "Cabalgatas.",
     valoracion: "4,5 ★ · 326 opiniones en Google",
@@ -595,7 +821,13 @@ const NEGOCIOS = [
   {
     id: "cabalgatas-don-carlos",
     nombre: "Cabalgatas Don Carlos",
-    foto: "img/negocios/cabalgatas-don-carlos.jpg",
+    foto: "img/negocios/cabalgatas-don-carlos-1.jpg",
+    fotos: [
+      { src: "img/negocios/cabalgatas-don-carlos-1.jpg", txt: "Cabalgata" },
+      { src: "img/negocios/cabalgatas-don-carlos-2.jpg", txt: "Los caballos" },
+      { src: "img/negocios/cabalgatas-don-carlos-3.jpg", txt: "El recorrido" },
+      { src: "img/negocios/cabalgatas-don-carlos-4.jpg", txt: "La vista" },
+    ],
     categoria: "actividades",
     descripcion: "Cabalgatas. Av. Malvinas Argentinas.",
     valoracion: "4,4 ★ · 38 opiniones en Google",
@@ -608,7 +840,13 @@ const NEGOCIOS = [
     id: "mirador-panoramica-lago-los-molinos",
     nombre: "Mirador Panorámica Lago Los Molinos",
     foto: "img/negocios/mirador-panoramica-lago-los-molinos.jpg",
-    fotos: ["img/negocios/mirador-panoramica-1.jpg", "img/negocios/mirador-panoramica-2.jpg", "img/negocios/mirador-panoramica-3.jpg", "img/negocios/mirador-panoramica-4.jpg"],
+    fotos: [
+      { src: "img/negocios/mirador-panoramica-lago-los-molinos.jpg", txt: "La orilla" },
+      { src: "img/negocios/mirador-panoramica-1.jpg", txt: "La vista" },
+      { src: "img/negocios/mirador-panoramica-2.jpg", txt: "El pasto" },
+      { src: "img/negocios/mirador-panoramica-3.jpg", txt: "Caballos sueltos" },
+      { src: "img/negocios/mirador-panoramica-4.jpg", txt: "Kitesurf" },
+    ],
     categoria: "actividades",
     descripcion: "Punto de la costa con vista abierta al lago, sobre la Av. Malvinas Argentinas.",
     aviso: "No es un mirador construido: es la orilla del lago, sin baranda, baños ni servicios. Deslizá las fotos para ver cómo es: pasto y orilla de piedras; a veces hay caballos sueltos y, con viento, kitesurf.",
@@ -631,7 +869,12 @@ const NEGOCIOS = [
   {
     id: "nuevo-almacen",
     nombre: "Nuevo Almacén",
-    foto: "img/negocios/nuevo-almacen.jpg",
+    foto: "img/negocios/nuevo-almacen-1.jpg",
+    fotos: [
+      { src: "img/negocios/nuevo-almacen-1.jpg", txt: "El local" },
+      { src: "img/negocios/nuevo-almacen-2.jpg", txt: "Por dentro" },
+      { src: "img/negocios/nuevo-almacen-3.jpg", txt: "Verdulería" },
+    ],
     categoria: "comprar",
     descripcion: "Supermercado. Río Los Espinillos.",
     valoracion: "4,4 ★ · 216 opiniones en Google",
@@ -643,7 +886,11 @@ const NEGOCIOS = [
   {
     id: "autoservicio-potrero",
     nombre: "Autoservicio Potrero",
-    foto: "img/negocios/autoservicio-potrero.jpg",
+    foto: "img/negocios/autoservicio-potrero-1.jpg",
+    fotos: [
+      { src: "img/negocios/autoservicio-potrero-1.jpg", txt: "El local" },
+      { src: "img/negocios/autoservicio-potrero-2.jpg", txt: "La entrada" },
+    ],
     categoria: "comprar",
     descripcion: "Autoservicio. Av. Malvinas Argentinas.",
     valoracion: "4,4 ★ · 49 opiniones en Google",
@@ -665,7 +912,13 @@ const NEGOCIOS = [
   {
     id: "la-panaderia",
     nombre: "La Panadería",
-    foto: "img/negocios/la-panaderia.jpg",
+    foto: "img/negocios/la-panaderia-1.jpg",
+    fotos: [
+      { src: "img/negocios/la-panaderia-1.jpg", txt: "Facturas" },
+      { src: "img/negocios/la-panaderia-2.jpg", txt: "Tortas" },
+      { src: "img/negocios/la-panaderia-3.jpg", txt: "Facturas" },
+      { src: "img/negocios/la-panaderia-4.jpg", txt: "El local" },
+    ],
     categoria: "comprar",
     descripcion: "Panadería.",
     valoracion: "4,6 ★ · 83 opiniones en Google",
@@ -678,7 +931,10 @@ const NEGOCIOS = [
   {
     id: "autoservicio-8-a",
     nombre: "Autoservicio 8-A",
-    foto: "img/negocios/autoservicio-8-a.jpg",
+    foto: "img/negocios/autoservicio-8-a-1.jpg",
+    fotos: [
+      { src: "img/negocios/autoservicio-8-a-1.jpg", txt: "El local" },
+    ],
     categoria: "comprar",
     descripcion: "Autoservicio. Ruta Provincial S495.",
     valoracion: "4,5 ★ · 96 opiniones en Google",
@@ -689,7 +945,11 @@ const NEGOCIOS = [
   {
     id: "supermercados-almacor",
     nombre: "Supermercados Almacor",
-    foto: "img/negocios/supermercados-almacor.jpg",
+    foto: "img/negocios/supermercados-almacor-1.jpg",
+    fotos: [
+      { src: "img/negocios/supermercados-almacor-1.jpg", txt: "El local" },
+      { src: "img/negocios/supermercados-almacor-2.jpg", txt: "Por dentro" },
+    ],
     categoria: "comprar",
     descripcion: "Supermercado. Ruta S271.",
     valoracion: "4,2 ★ · 168 opiniones en Google",
@@ -700,7 +960,10 @@ const NEGOCIOS = [
   {
     id: "autoservicio-marcela",
     nombre: "Autoservicio Marcela",
-    foto: "img/negocios/autoservicio-marcela.jpg",
+    foto: "img/negocios/autoservicio-marcela-1.jpg",
+    fotos: [
+      { src: "img/negocios/autoservicio-marcela-1.jpg", txt: "El local" },
+    ],
     categoria: "comprar",
     descripcion: "Autoservicio. Av. Malvinas Argentinas.",
     valoracion: "4,6 ★ · 107 opiniones en Google",
@@ -711,7 +974,13 @@ const NEGOCIOS = [
   {
     id: "autoservicio-azul",
     nombre: "Autoservicio Azul",
-    foto: "img/negocios/autoservicio-azul.jpg",
+    foto: "img/negocios/autoservicio-azul-1.jpg",
+    fotos: [
+      { src: "img/negocios/autoservicio-azul-1.jpg", txt: "El local" },
+      { src: "img/negocios/autoservicio-azul-2.jpg", txt: "Verdulería" },
+      { src: "img/negocios/autoservicio-azul-3.jpg", txt: "Carnicería" },
+      { src: "img/negocios/autoservicio-azul-4.jpg", txt: "Vinos" },
+    ],
     categoria: "comprar",
     descripcion: "Supermercado. Ruta S495 y Los Horneros.",
     valoracion: "4,4 ★ · 990 opiniones en Google",
@@ -724,7 +993,12 @@ const NEGOCIOS = [
   {
     id: "paseo-de-los-artesanos",
     nombre: "Paseo de los Artesanos",
-    foto: "img/negocios/paseo-de-los-artesanos.jpg",
+    foto: "img/negocios/paseo-de-los-artesanos-1.jpg",
+    fotos: [
+      { src: "img/negocios/paseo-de-los-artesanos-1.jpg", txt: "La entrada" },
+      { src: "img/negocios/paseo-de-los-artesanos-2.jpg", txt: "Los puestos" },
+      { src: "img/negocios/paseo-de-los-artesanos-3.jpg", txt: "Artesanías" },
+    ],
     categoria: "comprar",
     descripcion: "Artesanías.",
     valoracion: "3,7 ★ · 3 opiniones en Google",
@@ -735,7 +1009,11 @@ const NEGOCIOS = [
   {
     id: "ferreteria-chopper",
     nombre: "Ferretería Chopper",
-    foto: "img/negocios/ferreteria-chopper.jpg",
+    foto: "img/negocios/ferreteria-chopper-1.jpg",
+    fotos: [
+      { src: "img/negocios/ferreteria-chopper-1.jpg", txt: "El local" },
+      { src: "img/negocios/ferreteria-chopper-2.jpg", txt: "Por dentro" },
+    ],
     categoria: "servicios",
     descripcion: "Ferretería. Ruta S271.",
     valoracion: "4,4 ★ · 86 opiniones en Google",
@@ -748,7 +1026,11 @@ const NEGOCIOS = [
   {
     id: "farmacia-traful-de-potrero",
     nombre: "Farmacia Traful de Potrero",
-    foto: "img/negocios/farmacia-traful-de-potrero.jpg",
+    foto: "img/negocios/farmacia-traful-de-potrero-1.jpg",
+    fotos: [
+      { src: "img/negocios/farmacia-traful-de-potrero-1.jpg", txt: "El local" },
+      { src: "img/negocios/farmacia-traful-de-potrero-2.jpg", txt: "Por dentro" },
+    ],
     categoria: "servicios",
     descripcion: "Farmacia. Ruta S271.",
     valoracion: "4,7 ★ · 26 opiniones en Google",
@@ -768,7 +1050,11 @@ const NEGOCIOS = [
   {
     id: "dispensario-potrero",
     nombre: "Dispensario Potrero",
-    foto: "img/negocios/dispensario-potrero.jpg",
+    foto: "img/negocios/dispensario-potrero-1.jpg",
+    fotos: [
+      { src: "img/negocios/dispensario-potrero-1.jpg", txt: "Centro de salud" },
+      { src: "img/negocios/dispensario-potrero-2.jpg", txt: "El edificio" },
+    ],
     categoria: "servicios",
     descripcion: "Centro de salud, guardia 24 h. La Estancia.",
     valoracion: "3,4 ★ · 16 opiniones en Google",
