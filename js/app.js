@@ -270,16 +270,17 @@
       <article class="parada" data-id="${esc(n.id)}" style="--c:${c.color}">
         <p class="parada-num">Parada ${i + 1}${dist}</p>
         <div class="parada-card">
+          ${n.foto ? `<figure class="parada-foto"><img src="${esc(n.foto)}" alt="Foto de ${esc(n.nombre)}" loading="lazy" decoding="async"></figure>` : ''}
           <div class="parada-top">
-            <div class="tile tile-grande">
-              ${n.foto ? `<img src="${esc(n.foto)}" alt="" loading="lazy">` : ic(c.icono)}
-            </div>
+            <div class="tile tile-grande">${ic(c.icono)}</div>
             <div>
               <h3>${esc(n.nombre)}</h3>
               <span class="estado ${h.clase}">${h.texto}</span>
             </div>
           </div>
           <p class="parada-desc">${esc(n.descripcion)}</p>
+          ${n.aviso ? `<p class="parada-aviso">${esc(n.aviso)}</p>` : ''}
+          ${n.fotos && n.fotos.length ? `<div class="parada-galeria">${n.fotos.map((f, k) => `<img src="${esc(f)}" alt="Foto ${k + 1} de ${esc(n.nombre)}" loading="lazy" decoding="async">`).join('')}</div>` : ''}
           ${n.historia ? `<p class="parada-historia">${esc(n.historia)}</p>` : ''}
           <p class="parada-horario">${ic('reloj')}${esc(n.horarioTexto)}</p>
           ${n.valoracion ? `<p class="parada-horario parada-valoracion">${ic('estrella')}${esc(n.valoracion)}</p>` : ''}
@@ -420,9 +421,9 @@
 
     const modo = CONFIG.marcador === 'punto' ? 'punto' : 'barco';
     const izq = parseFloat(getComputedStyle(costa).paddingLeft);
-    const xOrilla = izq - 14;                  // la orilla, pegada a las tarjetas
+    const xOrilla = izq - 30;                  // la orilla, con aire antes de las tarjetas
     const xLago = Math.max(23, xOrilla * 0.3); // mar adentro
-    const atraque = 20;                        // distancia del barco a la orilla en cada muelle
+    const atraque = 30;                        // distancia del barco a la orilla en cada muelle
 
     const extremos = $$('#costaParadas [data-extremo]');
     const paradas = $$('#costaParadas .parada');
@@ -624,6 +625,7 @@
     const h = estadoHorario(n);
     return `
       <div class="popup" style="--c:${c.color}">
+        ${n.foto ? `<img class="popup-foto" src="${esc(n.foto)}" alt="" loading="lazy">` : ''}
         <span class="popup-cat">${ic(c.icono)}${esc(c.nombre)}</span>
         <strong>${esc(n.nombre)}</strong>
         <span class="estado ${h.clase}">${h.texto}</span>
@@ -855,7 +857,7 @@
   cargarClima();
   alScroll();
 
-  // Link directo a un negocio: ?lugar=parador-la-orilla
+  // Link directo a un negocio: ?lugar=la-pintada-resto-bar
   const lugar = negocio(params.get('lugar'));
   if (lugar) {
     elegirRuta(`cat:${lugar.categoria}`, { historial: false, enfocar: lugar.id });

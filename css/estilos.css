@@ -93,7 +93,7 @@
 /* ---------- Lo que no cambia con la hora ---------- */
 :root {
   --radio: 6px;
-  --costa-izq: 96px;      /* espacio a la izquierda para el agua y el barquito */
+  --costa-izq: 108px;     /* espacio a la izquierda para el agua y el barquito */
   --fuente-titulo: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --fuente: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --espaciado: .07em;     /* separación de letras de los títulos */
@@ -723,7 +723,7 @@ main { max-width: 720px; margin: 0 auto; padding: 0 16px; }
 .parada-card {
   position: relative;
   z-index: 1;
-  padding: 16px;
+  padding: 14px;
   border-radius: var(--radio);
   border: 1px solid var(--borde-fuerte);
   background: var(--tarjeta);
@@ -766,12 +766,46 @@ main { max-width: 720px; margin: 0 auto; padding: 0 16px; }
   font-size: 14px;
   color: var(--texto-2);
 }
+/* Foto del lugar arriba de la tarjeta, como copia en papel */
+.parada-foto {
+  margin: -6px -6px 14px;
+  padding: 5px;
+  background: var(--papel-foto);
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgba(40, 30, 10, .18);
+  rotate: -.6deg;
+}
+.parada-foto img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; background: var(--tarjeta-2); }
+.parada-aviso {
+  margin: 10px 0 0;
+  padding: 9px 11px;
+  border-left: 3px solid var(--rosa);
+  background: var(--rosa-suave);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--texto);
+}
+.parada-galeria {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 78%;
+  gap: 8px;
+  margin: 12px -14px 0;
+  padding: 0 14px 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+.parada-galeria img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; border: 4px solid var(--papel-foto); scroll-snap-align: start; }
 .parada-horario { display: flex; align-items: center; gap: 7px; margin: 10px 0 0; font-size: 13px; color: var(--texto-3); }
 .parada-horario + .parada-horario { margin-top: 5px; }
 .parada-web { display: inline-flex; align-items: center; gap: 7px; color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); overflow-wrap: anywhere; }
 .parada-botones { display: grid; gap: 8px; margin-top: 14px; }
-.parada-botones .fila { grid-template-columns: 1.25fr 1fr; gap: 6px; }
-.parada-botones .fila .btn { padding: 8px 6px; font-size: 13px; white-space: nowrap; gap: 6px; }
+.parada-botones > *, .parada-botones .fila > * { min-width: 0; }
+.parada-botones > .btn { font-size: 14px; }
+.parada-botones .fila { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 6px; }
+.parada-botones .fila .btn { padding: 8px 4px; font-size: 12.5px; letter-spacing: 0; white-space: nowrap; gap: 5px; }
+.parada-botones .fila .btn .ico { width: 16px; height: 16px; flex: none; }
 .vacio { color: var(--texto-2); padding: 0 0 40px; }
 
 .recorrido-fin {
@@ -1050,6 +1084,7 @@ main { max-width: 720px; margin: 0 auto; padding: 0 16px; }
 .leaflet-popup-content-wrapper { border: 1px solid var(--borde-fuerte); border-radius: var(--radio); box-shadow: 0 10px 30px rgba(0, 0, 0, .2); }
 .leaflet-popup-content { margin: 14px 16px 16px; font-size: 14px; line-height: 1.45; }
 .leaflet-container a.leaflet-popup-close-button { color: var(--texto-3); top: 6px; right: 6px; font-size: 22px; }
+.popup-foto { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 3px; margin-bottom: 8px; }
 .popup-cat { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--texto-3); }
 .popup-cat .ico { width: 15px; height: 15px; color: color-mix(in srgb, var(--c) var(--tile-tinta), var(--texto)); }
 .popup strong { display: block; margin-top: 4px; font-family: var(--fuente-titulo); font-size: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
@@ -1083,7 +1118,7 @@ main { max-width: 720px; margin: 0 auto; padding: 0 16px; }
    PANTALLAS GRANDES
    ===================================================================== */
 @media (min-width: 700px) {
-  :root { --costa-izq: 150px; }
+  :root { --costa-izq: 176px; }
   .plan { flex-basis: 260px; }
   .pelicula { margin-left: 0; margin-right: 0; }
   .foto { padding: 7px; }

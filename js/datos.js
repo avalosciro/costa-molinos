@@ -19,6 +19,10 @@
    - whatsapp es opcional: si no está, el botón pasa a ser "Llamar" (usa telefono).
    - telefono: con +54 adelante, para el botón "Llamar".
    - web y valoracion son opcionales.
+   - foto: foto del lugar (va arriba de la tarjeta). Las de img/negocios/ salen de
+           Google Maps: si un dueño manda una propia, reemplazá el archivo.
+   - fotos: lista de fotos extra que se ven en tira (se usa en el mirador).
+   - aviso: texto destacado para aclarar algo importante del lugar.
 
    Más adelante esto se puede leer desde una planilla de Google Sheets.
    ===================================================================== */
@@ -46,15 +50,15 @@ const CATEGORIAS = [
   { id: 'todo',        nombre: 'Todo',        corto: 'Todo',      icono: 'brujula', color: '#C2B183',
     titulo: '*Todo* lo que hay en el pueblo', ejemplos: '' },
   { id: 'comer',       nombre: 'Comida',      corto: 'Comida',    icono: 'comida', color: '#C98A5B',
-    titulo: 'Dónde *comer rico*',             ejemplos: 'Paradores, cafés, heladerías y parrillas' },
+    titulo: 'Dónde *comer rico*',             ejemplos: 'Restaurantes, rotiserías, heladerías y bares' },
   { id: 'dormir',      nombre: 'Alojamiento', corto: 'Dormir',    icono: 'cama', color: '#9AA27C',
-    titulo: 'Dónde *descansar*',              ejemplos: 'Cabañas, camping y hosterías' },
+    titulo: 'Dónde *descansar*',              ejemplos: 'Cabañas, hoteles, B&B y camping' },
   { id: 'actividades', nombre: 'Actividades', corto: 'Paseos',    icono: 'velero', color: '#7E968E',
-    titulo: 'Qué *hacer* en el lago',         ejemplos: 'Kayak, lancha y cabalgatas' },
+    titulo: 'Qué *hacer* en el lago',         ejemplos: 'Clubes náuticos, kitesurf, cabalgatas y vistas al lago' },
   { id: 'comprar',     nombre: 'Compras',     corto: 'Compras',   icono: 'bolsa', color: '#B9876E',
-    titulo: 'Algo rico *para llevar*',        ejemplos: 'Dulces, artesanías y productos de campo' },
+    titulo: 'Dónde *hacer las compras*',      ejemplos: 'Supermercados, almacenes, panaderías y artesanías' },
   { id: 'servicios',   nombre: 'Servicios',   corto: 'Servicios', icono: 'llave', color: '#B8A26A',
-    titulo: '*Servicios* que te salvan',      ejemplos: 'Remís, bicicletería y más' },
+    titulo: '*Servicios* que te salvan',      ejemplos: 'Farmacias, centro de salud, policía y ferretería' },
 ];
 
 /* Puntos de la costa donde va pegado cada flyer.
@@ -70,18 +74,9 @@ const PUNTOS_QR = {
 const NEGOCIOS = [
   // ---------- COMIDA ----------
   {
-    id: "terra-bar-cafe",
-    nombre: "TERRA Bar Café",
-    categoria: "comer",
-    descripcion: "Bar y café. Barrio Residencias 4, Lote 17 Mz 14, Local 4.",
-    valoracion: "4,5 ★ · 131 opiniones en Google",
-    telefono: "+543547670220",
-    lat: -31.77747, lng: -64.53058,
-    horarioTexto: "Horario a confirmar",
-  },
-  {
     id: "helados-varenna",
     nombre: "Helados Varenna",
+    foto: "img/negocios/helados-varenna.jpg",
     categoria: "comer",
     descripcion: "Heladería. Ruta 271 y Las Curucuchas.",
     valoracion: "4,6 ★ · 268 opiniones en Google",
@@ -94,6 +89,7 @@ const NEGOCIOS = [
   {
     id: "grido-helado",
     nombre: "Grido Helado",
+    foto: "img/negocios/grido-helado.jpg",
     categoria: "comer",
     descripcion: "Heladería. Av. Uno esq. Las Monjitas.",
     valoracion: "4,3 ★ · 115 opiniones en Google",
@@ -106,6 +102,7 @@ const NEGOCIOS = [
   {
     id: "rotiseria-la-tere",
     nombre: "Rotisería La Tere",
+    foto: "img/negocios/rotiseria-la-tere.jpg",
     categoria: "comer",
     descripcion: "Rotisería, comida casera. Av. Malvinas Argentinas.",
     valoracion: "4,8 ★ · 205 opiniones en Google",
@@ -117,6 +114,7 @@ const NEGOCIOS = [
   {
     id: "terrazas-de-garay",
     nombre: "Terrazas de Garay",
+    foto: "img/negocios/terrazas-de-garay.jpg",
     categoria: "comer",
     descripcion: "Restaurante. Ruta S271, camino a San Clemente.",
     valoracion: "4,4 ★ · 655 opiniones en Google",
@@ -128,6 +126,7 @@ const NEGOCIOS = [
   {
     id: "el-paraje",
     nombre: "El Paraje",
+    foto: "img/negocios/el-paraje.jpg",
     categoria: "comer",
     descripcion: "Bar, lomitería y pizzería. Ruta S495.",
     valoracion: "4,5 ★ · 364 opiniones en Google",
@@ -139,6 +138,7 @@ const NEGOCIOS = [
   {
     id: "restaurante-el-fogon",
     nombre: "Restaurante El Fogón",
+    foto: "img/negocios/restaurante-el-fogon.jpg",
     categoria: "comer",
     descripcion: "Restaurante familiar. Ruta S271.",
     valoracion: "4,0 ★ · 42 opiniones en Google",
@@ -150,6 +150,7 @@ const NEGOCIOS = [
   {
     id: "la-cueva-del-chuqui",
     nombre: "La Cueva del Chuqui",
+    foto: "img/negocios/la-cueva-del-chuqui.jpg",
     categoria: "comer",
     descripcion: "Bar. Ruta S495.",
     valoracion: "4,8 ★ · 60 opiniones en Google",
@@ -160,6 +161,7 @@ const NEGOCIOS = [
   {
     id: "el-parador-amarillo",
     nombre: "El Parador Amarillo",
+    foto: "img/negocios/el-parador-amarillo.jpg",
     categoria: "comer",
     descripcion: "Restaurante. Av. Malvinas Argentinas.",
     valoracion: "4,0 ★ · 21 opiniones en Google",
@@ -172,6 +174,7 @@ const NEGOCIOS = [
   {
     id: "delicias-de-potrero",
     nombre: "Delicias de Potrero",
+    foto: "img/negocios/delicias-de-potrero.jpg",
     categoria: "comer",
     descripcion: "Rotisería y comidas para llevar. Ruta S495, frente a la ferretería.",
     valoracion: "4,7 ★ · 23 opiniones en Google",
@@ -183,6 +186,7 @@ const NEGOCIOS = [
   {
     id: "lo-de-chabra",
     nombre: "Lo de Chabra",
+    foto: "img/negocios/lo-de-chabra.jpg",
     categoria: "comer",
     descripcion: "Comida rápida.",
     valoracion: "4,9 ★ · 34 opiniones en Google",
@@ -192,20 +196,9 @@ const NEGOCIOS = [
     horarioTexto: "Horario a confirmar",
   },
   {
-    id: "comedor-y-parrilla-j-j",
-    nombre: "Comedor y Parrilla J&J",
-    categoria: "comer",
-    descripcion: "Parrilla. Villa Ciudad de América.",
-    valoracion: "4,3 ★ · 571 opiniones en Google",
-    whatsapp: "5493516579965",
-    telefono: "+5493516579965",
-    lat: -31.77689, lng: -64.531,
-    horarios: [{ dias: [0, 1, 2, 3, 4, 5, 6], desde: '10:00', hasta: '00:00' }],
-    horarioTexto: "Todos los días: 10 a 24 h",
-  },
-  {
     id: "bodegon-del-lago-pizzeria-juan-2",
     nombre: "Bodegón del Lago (Pizzería Juan 2)",
+    foto: "img/negocios/bodegon-del-lago-pizzeria-juan-2.jpg",
     categoria: "comer",
     descripcion: "Pizzería y bodegón.",
     valoracion: "4,9 ★ · 14 opiniones en Google",
@@ -218,6 +211,7 @@ const NEGOCIOS = [
   {
     id: "restaurante-potrerillo",
     nombre: "Restaurante Potrerillo",
+    foto: "img/negocios/restaurante-potrerillo.jpg",
     categoria: "comer",
     descripcion: "Restaurante de montaña. Ruta S271 km 8,5, camino a San Clemente.",
     valoracion: "4,6 ★ · 778 opiniones en Google",
@@ -230,6 +224,7 @@ const NEGOCIOS = [
   {
     id: "miga-magica",
     nombre: "Miga Mágica",
+    foto: "img/negocios/miga-magica.jpg",
     categoria: "comer",
     descripcion: "Restaurante familiar. Los Chañares.",
     whatsapp: "5493516620484",
@@ -239,31 +234,9 @@ const NEGOCIOS = [
     horarioTexto: "Todos menos domingo: 9 a 23 h",
   },
   {
-    id: "costumbres-argentinas",
-    nombre: "Costumbres Argentinas",
-    categoria: "comer",
-    descripcion: "Restaurante. Costa del Lago Los Molinos.",
-    valoracion: "4,2 ★ · 1226 opiniones en Google",
-    telefono: "+543547503038",
-    lat: -31.77738, lng: -64.53108,
-    horarios: [{ dias: [0, 1, 2, 3, 4, 5, 6], desde: '10:30', hasta: '16:00' }, { dias: [4, 5, 6], desde: '19:30', hasta: '00:00' }],
-    horarioTexto: "Dom a mié: 10:30 a 16 h · Jue a sáb: 10:30 a 16 y 19:30 a 24 h",
-  },
-  {
-    id: "entre-lagos",
-    nombre: "Entre Lagos",
-    categoria: "comer",
-    descripcion: "Restaurante. Ruta 5 km 56.",
-    valoracion: "4,7 ★ · 537 opiniones en Google",
-    telefono: "+543546406432",
-    web: "https://instagram.com/entre_lagos.arg",
-    lat: -31.81466, lng: -64.50371,
-    horarios: [{ dias: [0, 5, 6], desde: '09:00', hasta: '21:00' }, { dias: [1, 2, 3, 4], desde: '09:00', hasta: '19:00' }],
-    horarioTexto: "Lun a jue: 9 a 19 h · Vie a dom: 9 a 21 h",
-  },
-  {
     id: "finca-granero",
     nombre: "Finca Granero",
+    foto: "img/negocios/finca-granero.jpg",
     categoria: "comer",
     descripcion: "Restaurante de campo. Ruta S271 km 54.",
     valoracion: "4,9 ★ · 276 opiniones en Google",
@@ -274,20 +247,9 @@ const NEGOCIOS = [
     horarioTexto: "Horario a confirmar",
   },
   {
-    id: "restaurant-los-gringos",
-    nombre: "Restaurant Los Gringos",
-    categoria: "comer",
-    descripcion: "Restaurante. Los Geranios, Villa Ciudad de América.",
-    valoracion: "4,2 ★ · 589 opiniones en Google",
-    whatsapp: "5493513558788",
-    telefono: "+5493513558788",
-    lat: -31.78271, lng: -64.53052,
-    horarios: [{ dias: [0], desde: '12:00', hasta: '16:00' }, { dias: [0, 1, 3, 4, 5, 6], desde: '20:30', hasta: '00:00' }, { dias: [1, 3, 5, 6], desde: '12:00', hasta: '15:30' }, { dias: [2], desde: '12:00', hasta: '17:00' }, { dias: [4], desde: '12:30', hasta: '15:30' }],
-    horarioTexto: "Lun, mié, vie, sáb: 12 a 15:30 y 20:30 a 24 h · Dom: 12 a 16 y 20:30 a 24 h · Mar: 12 a 17 h · Jue: 12:30 a 15:30 y 20:30 a 24 h",
-  },
-  {
     id: "otto-sanguchito",
     nombre: "Otto Sanguchito",
+    foto: "img/negocios/otto-sanguchito.jpg",
     categoria: "comer",
     descripcion: "Sándwiches de miga. Calle 24.",
     valoracion: "5,0 ★ · 67 opiniones en Google",
@@ -298,6 +260,7 @@ const NEGOCIOS = [
   {
     id: "el-condor",
     nombre: "El Cóndor",
+    foto: "img/negocios/el-condor.jpg",
     categoria: "comer",
     descripcion: "Brunch y restaurante. Ingreso a Villa del Cóndor, Ruta S271 km 10.",
     valoracion: "5,0 ★ · 3 opiniones en Google",
@@ -310,6 +273,7 @@ const NEGOCIOS = [
   {
     id: "la-pintada-resto-bar",
     nombre: "La Pintada Resto Bar",
+    foto: "img/negocios/la-pintada-resto-bar.jpg",
     categoria: "comer",
     descripcion: "Resto bar.",
     valoracion: "4,9 ★ · 89 opiniones en Google",
@@ -323,6 +287,7 @@ const NEGOCIOS = [
   {
     id: "lago-manso",
     nombre: "Lago Manso",
+    foto: "img/negocios/lago-manso.jpg",
     categoria: "dormir",
     descripcion: "Hotel con restaurante. Av. Malvinas Argentinas.",
     valoracion: "4,8 ★ · 110 opiniones en Google",
@@ -335,6 +300,7 @@ const NEGOCIOS = [
   {
     id: "altos-del-potrero",
     nombre: "Altos del Potrero",
+    foto: "img/negocios/altos-del-potrero.jpg",
     categoria: "dormir",
     descripcion: "Cabañas de tronco. Av. Costanera.",
     valoracion: "4,4 ★ · 379 opiniones en Google",
@@ -346,6 +312,7 @@ const NEGOCIOS = [
   {
     id: "cerro-molinos",
     nombre: "Cerro Molinos",
+    foto: "img/negocios/cerro-molinos.jpg",
     categoria: "dormir",
     descripcion: "Cabañas. Calle 24.",
     valoracion: "4,7 ★ · 138 opiniones en Google",
@@ -358,6 +325,7 @@ const NEGOCIOS = [
   {
     id: "cabanas-ameno",
     nombre: "Cabañas Ameno",
+    foto: "img/negocios/cabanas-ameno.jpg",
     categoria: "dormir",
     descripcion: "Cabañas. Av. Malvinas Argentinas.",
     valoracion: "4,8 ★ · 230 opiniones en Google",
@@ -369,6 +337,7 @@ const NEGOCIOS = [
   {
     id: "complejo-de-cabanas-el-lito",
     nombre: "Complejo de Cabañas El Lito",
+    foto: "img/negocios/complejo-de-cabanas-el-lito.jpg",
     categoria: "dormir",
     descripcion: "Cabañas. Calle Pública 83, Lote 12 bis.",
     valoracion: "4,3 ★ · 260 opiniones en Google",
@@ -379,6 +348,7 @@ const NEGOCIOS = [
   {
     id: "cabanas-aires-de-montana",
     nombre: "Cabañas Aires de Montaña",
+    foto: "img/negocios/cabanas-aires-de-montana.jpg",
     categoria: "dormir",
     descripcion: "Cabañas. Residencia 1, Mz 92 Lote 8.",
     valoracion: "4,9 ★ · 48 opiniones en Google",
@@ -388,18 +358,9 @@ const NEGOCIOS = [
     horarioTexto: "Horario a confirmar",
   },
   {
-    id: "camping-el-santiagueno",
-    nombre: "Camping El Santiagueño",
-    categoria: "dormir",
-    descripcion: "Camping. El Ceibo s/n, Villa Ciudad de América.",
-    valoracion: "4,5 ★ · 36 opiniones en Google",
-    telefono: "+543514087374",
-    lat: -31.77628, lng: -64.53551,
-    horarioTexto: "Horario a confirmar",
-  },
-  {
     id: "complejo-costa-natura",
     nombre: "Complejo Costa Natura",
+    foto: "img/negocios/complejo-costa-natura.jpg",
     categoria: "dormir",
     descripcion: "Cabañas. Residencias Original 1, Mz 48 Lote 10.",
     valoracion: "4,4 ★ · 114 opiniones en Google",
@@ -412,6 +373,7 @@ const NEGOCIOS = [
   {
     id: "complejo-de-lago",
     nombre: "Complejo de Lago",
+    foto: "img/negocios/complejo-de-lago.jpg",
     categoria: "dormir",
     descripcion: "Cabañas de madera. Av. Malvinas Argentinas 480.",
     valoracion: "4,7 ★ · 44 opiniones en Google",
@@ -424,6 +386,7 @@ const NEGOCIOS = [
   {
     id: "granada-camping-cabanas",
     nombre: "Granada Camping & Cabañas",
+    foto: "img/negocios/granada-camping-cabanas.jpg",
     categoria: "dormir",
     descripcion: "Camping y cabañas. Calle 47.",
     valoracion: "4,3 ★ · 74 opiniones en Google",
@@ -434,6 +397,7 @@ const NEGOCIOS = [
   {
     id: "solar-del-lago",
     nombre: "Solar del Lago",
+    foto: "img/negocios/solar-del-lago.jpg",
     categoria: "dormir",
     descripcion: "Hostería y cabañas. Av. Costanera.",
     valoracion: "4,3 ★ · 343 opiniones en Google",
@@ -446,6 +410,7 @@ const NEGOCIOS = [
   {
     id: "la-cabana-del-nono",
     nombre: "La Cabaña del Nono",
+    foto: "img/negocios/la-cabana-del-nono.jpg",
     categoria: "dormir",
     descripcion: "Cabaña. Calle 36.",
     valoracion: "4,7 ★ · 83 opiniones en Google",
@@ -456,6 +421,7 @@ const NEGOCIOS = [
   {
     id: "cabanas-san-jose",
     nombre: "Cabañas San José",
+    foto: "img/negocios/cabanas-san-jose.jpg",
     categoria: "dormir",
     descripcion: "Cabañas. Av. Malvinas Argentinas.",
     valoracion: "4,8 ★ · 203 opiniones en Google",
@@ -467,6 +433,7 @@ const NEGOCIOS = [
   {
     id: "cabanas-viva-potrero",
     nombre: "Cabañas Viva Potrero",
+    foto: "img/negocios/cabanas-viva-potrero.jpg",
     categoria: "dormir",
     descripcion: "Cabañas. Costa del Dique Los Molinos.",
     valoracion: "3,8 ★ · 83 opiniones en Google",
@@ -479,6 +446,7 @@ const NEGOCIOS = [
   {
     id: "cabanas-maria-del-lago",
     nombre: "Cabañas María del Lago",
+    foto: "img/negocios/cabanas-maria-del-lago.jpg",
     categoria: "dormir",
     descripcion: "Cabañas. Av. Malvinas Argentinas.",
     valoracion: "4,7 ★ · 174 opiniones en Google",
@@ -489,19 +457,9 @@ const NEGOCIOS = [
     horarioTexto: "Horario a confirmar",
   },
   {
-    id: "camping-aptc",
-    nombre: "Camping APTC",
-    categoria: "dormir",
-    descripcion: "Camping. Costa del lago.",
-    valoracion: "4,2 ★ · 46 opiniones en Google",
-    whatsapp: "5493513472209",
-    telefono: "+5493513472209",
-    lat: -31.7876, lng: -64.53324,
-    horarioTexto: "Horario a confirmar",
-  },
-  {
     id: "cepas-casas-del-lago",
     nombre: "Cepas Casas del Lago",
+    foto: "img/negocios/cepas-casas-del-lago.jpg",
     categoria: "dormir",
     descripcion: "Bed & breakfast. Av. Central y 17 de Octubre.",
     valoracion: "5,0 ★ · 235 opiniones en Google",
@@ -513,6 +471,7 @@ const NEGOCIOS = [
   {
     id: "la-curva-cabanas",
     nombre: "La Curva Cabañas",
+    foto: "img/negocios/la-curva-cabanas.jpg",
     categoria: "dormir",
     descripcion: "Cabañas.",
     valoracion: "5,0 ★ · 3 opiniones en Google",
@@ -523,6 +482,7 @@ const NEGOCIOS = [
   {
     id: "del-sol-a-la-montana",
     nombre: "Del Sol a la Montaña",
+    foto: "img/negocios/del-sol-a-la-montana.jpg",
     categoria: "dormir",
     descripcion: "Ecolodge. Los Cerezos y Los Nogales.",
     valoracion: "4,7 ★ · 228 opiniones en Google",
@@ -534,6 +494,7 @@ const NEGOCIOS = [
   {
     id: "costa-potrero",
     nombre: "Costa Potrero",
+    foto: "img/negocios/costa-potrero.jpg",
     categoria: "dormir",
     descripcion: "Casas de campo. Av. Malvinas Argentinas s/n.",
     valoracion: "4,8 ★ · 89 opiniones en Google",
@@ -546,6 +507,7 @@ const NEGOCIOS = [
   {
     id: "cabana-en-potrero-de-garay",
     nombre: "Cabaña en Potrero de Garay",
+    foto: "img/negocios/cabana-en-potrero-de-garay.jpg",
     categoria: "dormir",
     descripcion: "Alquiler de cabaña. Los Cóndores, Mz 2 Lote 19.",
     valoracion: "5,0 ★ · 6 opiniones en Google",
@@ -567,19 +529,9 @@ const NEGOCIOS = [
   },
   // ---------- ACTIVIDADES ----------
   {
-    id: "cordoba-adventure",
-    nombre: "Córdoba Adventure",
-    categoria: "actividades",
-    descripcion: "Lancha, kayak, bici y SUP. Bahía Papa Charly.",
-    valoracion: "5,0 ★ · 447 opiniones en Google",
-    telefono: "+543515597602",
-    lat: -31.78746, lng: -64.53351,
-    horarios: [{ dias: [0, 6], desde: '14:30', hasta: '20:00' }],
-    horarioTexto: "Sáb, dom: 14:30 a 20 h",
-  },
-  {
     id: "club-nautico-potrero-de-garay",
     nombre: "Club Náutico Potrero de Garay",
+    foto: "img/negocios/club-nautico-potrero-de-garay.jpg",
     categoria: "actividades",
     descripcion: "Club náutico. Costa del lago.",
     valoracion: "4,9 ★ · 10 opiniones en Google",
@@ -604,6 +556,7 @@ const NEGOCIOS = [
   {
     id: "cordoba-lifestyle-club",
     nombre: "Córdoba Lifestyle Club",
+    foto: "img/negocios/cordoba-lifestyle-club.jpg",
     categoria: "actividades",
     descripcion: "Club náutico. Bahía Pucho.",
     valoracion: "4,5 ★ · 87 opiniones en Google",
@@ -616,6 +569,7 @@ const NEGOCIOS = [
   {
     id: "bahia-pucho-club-nautico",
     nombre: "Bahía Pucho Club Náutico",
+    foto: "img/negocios/bahia-pucho-club-nautico.jpg",
     categoria: "actividades",
     descripcion: "Club náutico. Bahía Pucho.",
     valoracion: "3,8 ★ · 27 opiniones en Google",
@@ -626,20 +580,9 @@ const NEGOCIOS = [
     horarioTexto: "Todos menos lunes: 10 a 20 h",
   },
   {
-    id: "nautico-los-molinos",
-    nombre: "Náutico Los Molinos",
-    categoria: "actividades",
-    descripcion: "Club náutico. Ruta Provincial 271.",
-    valoracion: "4,5 ★ · 1070 opiniones en Google",
-    whatsapp: "5493515647600",
-    telefono: "+5493515647600",
-    web: "https://nauticolosmolinos.com",
-    lat: -31.78837, lng: -64.53102,
-    horarioTexto: "Horario a confirmar",
-  },
-  {
     id: "el-zoilo-paseos-y-cabalgatas",
     nombre: "El Zoilo, paseos y cabalgatas",
+    foto: "img/negocios/el-zoilo-paseos-y-cabalgatas.jpg",
     categoria: "actividades",
     descripcion: "Cabalgatas.",
     valoracion: "4,5 ★ · 326 opiniones en Google",
@@ -652,6 +595,7 @@ const NEGOCIOS = [
   {
     id: "cabalgatas-don-carlos",
     nombre: "Cabalgatas Don Carlos",
+    foto: "img/negocios/cabalgatas-don-carlos.jpg",
     categoria: "actividades",
     descripcion: "Cabalgatas. Av. Malvinas Argentinas.",
     valoracion: "4,4 ★ · 38 opiniones en Google",
@@ -663,8 +607,11 @@ const NEGOCIOS = [
   {
     id: "mirador-panoramica-lago-los-molinos",
     nombre: "Mirador Panorámica Lago Los Molinos",
+    foto: "img/negocios/mirador-panoramica-lago-los-molinos.jpg",
+    fotos: ["img/negocios/mirador-panoramica-1.jpg", "img/negocios/mirador-panoramica-2.jpg", "img/negocios/mirador-panoramica-3.jpg", "img/negocios/mirador-panoramica-4.jpg"],
     categoria: "actividades",
-    descripcion: "Mirador. Av. Malvinas Argentinas.",
+    descripcion: "Punto de la costa con vista abierta al lago, sobre la Av. Malvinas Argentinas.",
+    aviso: "No es un mirador construido: es la orilla del lago, sin baranda, baños ni servicios. Deslizá las fotos para ver cómo es: pasto y orilla de piedras; a veces hay caballos sueltos y, con viento, kitesurf.",
     valoracion: "4,7 ★ · 121 opiniones en Google",
     lat: -31.80517, lng: -64.54136,
     horarios: [{ dias: [0, 1, 2, 3, 4, 5, 6], desde: '00:00', hasta: '00:00' }],
@@ -673,6 +620,7 @@ const NEGOCIOS = [
   {
     id: "mirador-los-espinillos",
     nombre: "Mirador Los Espinillos",
+    foto: "img/negocios/mirador-los-espinillos.jpg",
     categoria: "actividades",
     descripcion: "Mirador.",
     valoracion: "4,7 ★ · 236 opiniones en Google",
@@ -683,6 +631,7 @@ const NEGOCIOS = [
   {
     id: "nuevo-almacen",
     nombre: "Nuevo Almacén",
+    foto: "img/negocios/nuevo-almacen.jpg",
     categoria: "comprar",
     descripcion: "Supermercado. Río Los Espinillos.",
     valoracion: "4,4 ★ · 216 opiniones en Google",
@@ -694,6 +643,7 @@ const NEGOCIOS = [
   {
     id: "autoservicio-potrero",
     nombre: "Autoservicio Potrero",
+    foto: "img/negocios/autoservicio-potrero.jpg",
     categoria: "comprar",
     descripcion: "Autoservicio. Av. Malvinas Argentinas.",
     valoracion: "4,4 ★ · 49 opiniones en Google",
@@ -704,6 +654,7 @@ const NEGOCIOS = [
   {
     id: "panaderia-la-argentina",
     nombre: "Panadería La Argentina",
+    foto: "img/negocios/panaderia-la-argentina.jpg",
     categoria: "comprar",
     descripcion: "Panadería. Av. Malvinas Argentinas.",
     valoracion: "4,3 ★ · 331 opiniones en Google",
@@ -714,6 +665,7 @@ const NEGOCIOS = [
   {
     id: "la-panaderia",
     nombre: "La Panadería",
+    foto: "img/negocios/la-panaderia.jpg",
     categoria: "comprar",
     descripcion: "Panadería.",
     valoracion: "4,6 ★ · 83 opiniones en Google",
@@ -726,6 +678,7 @@ const NEGOCIOS = [
   {
     id: "autoservicio-8-a",
     nombre: "Autoservicio 8-A",
+    foto: "img/negocios/autoservicio-8-a.jpg",
     categoria: "comprar",
     descripcion: "Autoservicio. Ruta Provincial S495.",
     valoracion: "4,5 ★ · 96 opiniones en Google",
@@ -736,6 +689,7 @@ const NEGOCIOS = [
   {
     id: "supermercados-almacor",
     nombre: "Supermercados Almacor",
+    foto: "img/negocios/supermercados-almacor.jpg",
     categoria: "comprar",
     descripcion: "Supermercado. Ruta S271.",
     valoracion: "4,2 ★ · 168 opiniones en Google",
@@ -746,6 +700,7 @@ const NEGOCIOS = [
   {
     id: "autoservicio-marcela",
     nombre: "Autoservicio Marcela",
+    foto: "img/negocios/autoservicio-marcela.jpg",
     categoria: "comprar",
     descripcion: "Autoservicio. Av. Malvinas Argentinas.",
     valoracion: "4,6 ★ · 107 opiniones en Google",
@@ -756,6 +711,7 @@ const NEGOCIOS = [
   {
     id: "autoservicio-azul",
     nombre: "Autoservicio Azul",
+    foto: "img/negocios/autoservicio-azul.jpg",
     categoria: "comprar",
     descripcion: "Supermercado. Ruta S495 y Los Horneros.",
     valoracion: "4,4 ★ · 990 opiniones en Google",
@@ -768,6 +724,7 @@ const NEGOCIOS = [
   {
     id: "paseo-de-los-artesanos",
     nombre: "Paseo de los Artesanos",
+    foto: "img/negocios/paseo-de-los-artesanos.jpg",
     categoria: "comprar",
     descripcion: "Artesanías.",
     valoracion: "3,7 ★ · 3 opiniones en Google",
@@ -778,6 +735,7 @@ const NEGOCIOS = [
   {
     id: "ferreteria-chopper",
     nombre: "Ferretería Chopper",
+    foto: "img/negocios/ferreteria-chopper.jpg",
     categoria: "servicios",
     descripcion: "Ferretería. Ruta S271.",
     valoracion: "4,4 ★ · 86 opiniones en Google",
@@ -790,6 +748,7 @@ const NEGOCIOS = [
   {
     id: "farmacia-traful-de-potrero",
     nombre: "Farmacia Traful de Potrero",
+    foto: "img/negocios/farmacia-traful-de-potrero.jpg",
     categoria: "servicios",
     descripcion: "Farmacia. Ruta S271.",
     valoracion: "4,7 ★ · 26 opiniones en Google",
@@ -809,6 +768,7 @@ const NEGOCIOS = [
   {
     id: "dispensario-potrero",
     nombre: "Dispensario Potrero",
+    foto: "img/negocios/dispensario-potrero.jpg",
     categoria: "servicios",
     descripcion: "Centro de salud, guardia 24 h. La Estancia.",
     valoracion: "3,4 ★ · 16 opiniones en Google",
@@ -836,16 +796,16 @@ const RECORRIDOS = [
     nombre: 'Una tarde en el lago',
     icono: 'atardecer',
     duracion: '3 a 4 horas',
-    descripcion: 'Remá en kayak o SUP, subí al mirador a ver el lago entero y despedí el sol en La Pintada.',
-    paradas: ['cordoba-adventure', 'mirador-panoramica-lago-los-molinos', 'la-pintada-resto-bar'],
+    descripcion: 'Pasá la tarde en la costa del club náutico, mirá el lago abierto desde la orilla y despedí el sol en La Pintada.',
+    paradas: ['cordoba-lifestyle-club', 'mirador-panoramica-lago-los-molinos', 'la-pintada-resto-bar'],
   },
   {
     id: 'plan-ninos',
     nombre: 'Plan con niños',
     icono: 'helado',
     duracion: 'Medio día',
-    descripcion: 'Una cabalgata tranquila, un helado y la tarde en la costa del Náutico.',
-    paradas: ['el-zoilo-paseos-y-cabalgatas', 'grido-helado', 'nautico-los-molinos'],
+    descripcion: 'Una cabalgata tranquila, un helado y la tarde en la costa del Club Náutico.',
+    paradas: ['el-zoilo-paseos-y-cabalgatas', 'grido-helado', 'club-nautico-potrero-de-garay'],
   },
   {
     id: 'sabores',

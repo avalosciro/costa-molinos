@@ -71,7 +71,11 @@ Agregá `foto: 'img/nombre.jpg',` dentro del bloque del negocio en `js/datos.js`
 
 ## Importante
 
-Los **68 negocios son reales**: salen de Google Maps (diciembre 2026), con nombre, ubicación exacta, teléfono, horario, puntaje y web cuando la ficha los tenía. Antes de imprimir los QR conviene confirmar con cada dueño el teléfono y el horario, porque en Google a veces están viejos.
+Los **59 negocios son reales**: salen de Google Maps (diciembre 2026), con nombre, ubicación exacta, teléfono, horario, puntaje, web y foto cuando la ficha los tenía.
+
+- **Límite del pueblo:** la guía llega hasta el puente del río San Pedro (Ruta S495). Lo que está del otro lado del río y del brazo del lago es Villa Ciudad de América y no va en la guía.
+- **Fotos:** están en `img/negocios/` (una por lugar, 720×540). Salen de Google Maps; si un dueño manda una propia, reemplazá el archivo con el mismo nombre.
+- **Mirador Panorámica:** no es un mirador construido sino un punto de la costa. Su tarjeta tiene un aviso y una tira de fotos reales para que nadie se decepcione. Antes de imprimir los QR conviene confirmar con cada dueño el teléfono y el horario, porque en Google a veces están viejos.
 
 - Si el negocio tiene celular, el botón es **WhatsApp**; si solo tiene fijo (o no se sabe), el botón es **Llamar**.
 - Los que no tienen horario en Google dicen "Horario a confirmar" y "Consultá el horario".
