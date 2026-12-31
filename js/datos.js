@@ -817,9 +817,9 @@ const RECORRIDOS = [
   },
 ];
 
-/* Eventos: DE EJEMPLO, reemplazar por los reales. */
-const EVENTOS = [
-  { cuando: 'Todos los sábados', hora: '17 a 22 h', titulo: 'Feria de artesanos', lugar: 'Costanera, frente al muelle' },
-  { cuando: 'Domingo',           hora: '19 h',       titulo: 'Música al atardecer', lugar: 'Parador La Orilla' },
-  { cuando: 'Viernes',           hora: '20 h',       titulo: 'Caminata nocturna con guía', lugar: 'Salida desde la plaza' },
-];
+/* Eventos ("Esta semana en el pueblo"):
+   Mientras la lista esté vacía, esa sección NO aparece en la página.
+   Para mostrarla, agregá eventos reales con este formato:
+   { cuando: 'Sábado 7 de febrero', hora: '20 h', titulo: 'Fiesta gaucha', lugar: 'Fortín Jesús Niño' },
+*/
+const EVENTOS = [];

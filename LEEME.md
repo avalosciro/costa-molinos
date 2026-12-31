@@ -80,7 +80,8 @@ Los **59 negocios son reales**: salen de Google Maps (diciembre 2026), con nombr
 - Si el negocio tiene celular, el botón es **WhatsApp**; si solo tiene fijo (o no se sabe), el botón es **Llamar**.
 - Los que no tienen horario en Google dicen "Horario a confirmar" y "Consultá el horario".
 - El botón "Sumá tu negocio" escribe al WhatsApp de quien administra la guía (`whatsappAdmin` en `js/datos.js`).
-- Siguen siendo **de ejemplo**: los puntos de los flyers (`PUNTOS_QR`) y los eventos.
+- Siguen siendo **de ejemplo**: los puntos de los flyers (`PUNTOS_QR`).
+- La sección **"Esta semana en el pueblo"** está oculta: aparece sola cuando cargues eventos reales en `EVENTOS` (en `js/datos.js`).
 
 ## Publicación
 

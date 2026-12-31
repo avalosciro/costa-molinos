@@ -204,6 +204,7 @@
   }
 
   function renderEventos() {
+    if (!EVENTOS.length) { $('#seccionEventos').remove(); return; } // sin eventos cargados, no se muestra
     $('#eventos').innerHTML = EVENTOS.map((e, i) => `
       <li class="evento revelar" style="--i:${i}">
         <span class="evento-cuando">${esc(e.cuando)}<small>${esc(e.hora)}</small></span>
